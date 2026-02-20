@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Transporte Particular Banfield</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        
+        /* ===== RESET BÁSICO ===== 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }*/
+        
+        * {
+         margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #222;
+        }
+        /* ===== GALERÍA ===== */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.foto {
+    overflow: hidden;
+    border-radius: 8px;
+    border: 3px solid var(--azul);
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.foto img:hover {
+    transform: scale(1.05);
+}
+        /* ===== COLORES ===== */
+        :root {
+            --rojo: #c40000;
+            --azul: #0a3d91;
+            --blanco: #ffffff;
+            --gris: #f4f4f4;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: var(--rojo);
+            color: var(--blanco);
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+        }
+
+        header p {
+            margin-top: 5px;
+            font-size: 1rem;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(
+                to bottom,
+                var(--rojo),
+                #e00000
+            );
+            color: var(--blanco);
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .btn-principal {
+            background-color: var(--azul);
+            color: var(--blanco);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-principal:hover {
+            opacity: 0.9;
+        }
+
+        /* ===== SECCIONES ===== */
+        section {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        section h3 {
+            color: var(--rojo);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        /* ===== SERVICIOS ===== */
+        .servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--gris);
+            padding: 25px;
+            border-left: 6px solid var(--azul);
+            border-radius: 5px;
+        }
+
+        .card h4 {
+            margin-bottom: 10px;
+            color: var(--azul);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--azul);
+            color: var(--blanco);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+/* ===== FORMULARIO ===== */
+.formulario {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario input,
+.formulario textarea {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 0.95rem;
+}
+
+.formulario textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+    outline: none;
+    border-color: var(--azul);
+}
+.mapa {
+    max-width: 1000px;
+    margin: auto;
+    border: 4px solid var(--azul);
+    border-radius: 8px;
+    overflow: hidden;
+}
+/* ===== WHATSAPP FLOTANTE ===== */
+.whatsapp-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.whatsapp {
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <h1>Transporte Particular Banfield</h1>
+        <p>Viajes seguros, rápidos y de confianza</p>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <div class="hero">
+        <h2>Tu transporte de confianza en Banfield</h2>
+        <p>
+            Servicio de auto particular para vecinos de la zona.
+            Traslados diarios, turnos médicos, aeropuertos y más.
+        </p>
+        <button class="btn-principal" onclick="contactar()">
+            Contactanos
+        </button>
+    </div>
+
+<section>
+    <h3>Galería</h3>
+
+    <div class="galeria">
+        <div class="foto">
+            <img src="Asset/fiat rojo patente tapada.jpeg" alt="Auto particular">
+        </div>
+        <div class="foto">
+            <img src="Asset/Conductor_marcelobrizuela.jpeg" alt="Interior del auto">
+        </div>
+        <div class="foto">
+            <img src="Asset/Banfiel ciudad.jpg" alt="Servicio en Banfield">
+        </div>
+         <div class="foto">
+            <img src="Asset/BANFIELD-01.webp" alt="Auto particular">
+        </div>
+       
+    </div>
+</section>
+
+    <!-- ===== SERVICIOS ===== -->
+    <section>
+        <h3>Servicios</h3>
+
+        <div class="servicios">
+            <div class="card">
+                <h4>Viajes locales</h4>
+                <p>Traslados dentro de Banfield y alrededores.</p>
+            </div>
+
+            <div class="card">
+                <h4>Aeropuertos</h4>
+                <p>Viajes programados a Ezeiza y Aeroparque.</p>
+            </div>
+
+            <div class="card">
+                <h4>Turnos y eventos</h4>
+                <p>Clínicas, trabajo, reuniones y eventos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== POR QUÉ ELEGIRNOS ===== -->
+    <section>
+        <h3>¿Por qué elegirnos?</h3>
+
+        <div class="servicios">
+            <div class="card">
+                <h4>Confianza</h4>
+                <p>Trato directo, sin intermediarios.</p>
+            </div>
+
+            <div class="card">
+                <h4>Puntualidad</h4>
+                <p>Llegamos a horario, siempre.</p>
+            </div>
+
+            <div class="card">
+                <h4>Atención personalizada</h4>
+                <p>Servicio pensado para vecinos.</p>
+            </div>
+        </div>
+    </section>
+<section>
+
+<section>
+    <h3>Zona de servicio</h3>
+
+    <div class="mapa">
+        <iframe
+            src="https://www.google.com/maps?q=Banfield,+Buenos+Aires,+Argentina&output=embed"
+            width="100%"
+            height="400"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</section>
+    <h3>Contacto</h3>
+
+    <form class="formulario" onsubmit="enviarFormulario(event)">
+        <input type="text" placeholder="Nombre" required>
+        <input type="tel" placeholder="Teléfono" required>
+        <input type="text" placeholder="Zona / Destino">
+        <textarea placeholder="Mensaje"></textarea>
+
+        <button type="submit" class="btn-principal">
+            Enviar consulta
+        </button>
+    </form>
+</section>
+
+
+<div class="whatsapp-container">
+  <a href="https://wa.me/5491138465648" target="_blank">
+<img src="Asset/icons8-whatsapp-logo.gif" class="whatsapp" alt="WhatsApp" width="80px" height="80px" style="border-radius: 100%;"></a>
+</div>
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2026 Transporte Particular Banfield</p>
+    </footer>
+
+    <!-- ===== JS ===== -->
+    <script>
+        function contactar() {
+            alert("Acá podés enlazar WhatsApp, formulario o llamada 📞");
+        }
+    
+    function contactar() {
+        alert("Acá podés enlazar WhatsApp 📲");
+    }
+
+    function enviarFormulario(e) {
+        e.preventDefault();
+        alert("Formulario enviado. Luego lo podés conectar a WhatsApp o email.");
+    }
+
+    function initMap() {
+        const banfield = { lat: -34.7445, lng: -58.3955 };
+
+        const map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 14,
+            center: banfield,
+        });
+
+        new google.maps.Marker({
+            position: banfield,
+            map: map,
+            title: "Servicio de Transporte en Banfield",
+        });
+    }
+</script>
+</body>
+</html>
